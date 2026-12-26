@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>元白诗笺 | Yuan & Bai: Verse notes</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="#home">元白诗笺</a><nav><a href="#home">首页</a><a href="#lake">画中寻诗</a><a href="#letters">诗笺往来</a><a href="#tree">一诗生万象</a><button id="more" aria-expanded="false">更多 ☰</button></nav>
+<aside hidden><a href="#stats">数据潮汐</a><a href="#records">完整记录</a><button onclick="method()">数据说明</button></aside></header>
+<main>
+<section id="home" class="scene"><div class="art"><img alt="湖畔古树，根须潜入水中" src="home.png"><button class="hot" aria-label="轻触树冠入画" onclick="go('lake')"></button></div>
+<div class="intro"><h1>元白诗笺</h1><i>Yuan &amp; Bai: Verse notes</i><h2>苍苍露草咸阳垄，此是千秋第一秋。</h2>
+<p>从一组相似的诗句出发，探索元稹与白居易之间跨越作品的文学呼应。<br>让数据成为通往诗歌的入口。</p>
+<a href="#lake" class="link">入画寻诗　→</a></div></section>
+<section id="lake" class="scene" hidden><div class="art"><img alt="月下江水，远山与小舟" src="lake.png"></div><div class="intro"><h2>画中寻诗</h2><div id="found" aria-live="polite"></div>
+<div id="lexicon" hidden><div id="cloud"></div><div id="analysis" aria-live="polite"></div></div>
+<form id="query" class="tools"><input id="keyword" maxlength="16" aria-label="检索字词" placeholder="试试明月、春风、故人…" required><button>入诗 →</button><button type="button" onclick="resetCloud()">字云</button><button type="button" onclick="discover(rand(words))">随机</button></form></div>
+<div class="foot"><button onclick="subjects()">画中有哪些景物？</button><a href="#letters">诗笺往来 →</a></div></section>
+<section id="letters" class="scene" hidden>
+<div class="art"><img alt="元稹凝神读信，白居易举杯含笑。人物为艺术演绎" src="poets.png">
+<button class="hot" id="yuan" onclick="author(0)">元稹<small>字微之</small></button><button class="hot" id="bai" onclick="author(1)">白居易<small>字乐天</small></button>
+<button class="hot secret" id="hair" aria-label="鬓边白发" data-hint="我年三十二，鬓有八九丝。" onclick="story(0)"></button>
+<button class="hot secret" id="robe" aria-label="衣袖里的故事" data-hint="腰带定知今瘦小，衣衫难作远裁缝。" onclick="story(1)"></button></div>
+<div class="center"><h3>诗笺往来</h3><div id="pair"></div><div id="score"></div>
+<div class="tools"><button onclick="flip(-1)" aria-label="上一笺">←</button><button onclick="detail()">查看出处</button><button onclick="flip(1)" aria-label="下一笺">→</button></div></div>
+<div class="foot"><button id="backlink">← 画中寻诗</button><button onclick="randomPair()">随机一笺</button><button onclick="seed(current()[0])">一诗生万象 →</button></div></section>
+<section id="tree" hidden><h2>一诗生万象</h2><p>从一句诗出发，看万千诗意如何生长。</p>
+<form id="seeds" class="tools"><select id="who" aria-label="起点作者"><option value="0">元稹</option><option value="1">白居易</option></select><input id="needle" aria-label="诗句或作品" placeholder="搜诗句或作品名"><button>找一句</button><button type="button" onclick="findSeed(true)">随机起点</button><span id="rangeT"></span></form>
+<div id="canvas"><div id="plot"></div><div class="zoom"><button onclick="zoom(1.2)">＋</button><button onclick="zoom(.83)">−</button><button onclick="zoom(0)">复位</button></div></div>
+<div id="preview"></div><div class="tools" id="batch"></div><div id="trail"></div>
+<div class="tools"><button onclick="rewind(path.length-2)">上一步</button><button onclick="rewind(0)">回到起点</button><button onclick="seed(node)">清空足迹</button><a href="#lake">画中寻诗 →</a></div></section>
+
+<section id="stats" hidden><h2>数据潮汐</h2><p>每一道波峰，都是相似诗句的聚集处。</p><div id="numbers"></div><div id="tides"></div><div id="ranks" class="cols"></div></section>
+<section id="records" hidden><h2>完整记录</h2><form id="filters" class="tools"><input placeholder="元稹 · 诗句关键词" aria-label="元稹关键词"><input placeholder="白居易 · 诗句关键词" aria-label="白居易关键词"><span id="rangeR"></span><select aria-label="排序"><option>相似度降序</option><option>相似度升序</option></select><select aria-label="范围"><option value="0">全部</option><option value="20">Top 20</option><option value="50">Top 50</option></select><button>检索</button><button type="button" onclick="records()">重置</button></form><p id="count"></p><div id="rows"></div><div class="tools" id="pager"></div></section>
+</main>
+<dialog><button class="close" aria-label="关闭" onclick="dlg.close()">×</button><article></article></dialog>
+<script src="data.js"></script><script src="app.js"></script></html>
+
